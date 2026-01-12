@@ -1,0 +1,3 @@
+# Requirements for issue_project_fixed
+# This project has no external dependencies
+# It uses only Python standard library features
