@@ -1,0 +1,354 @@
+# Complete Bug Fix Implementation and Full Validation Task
+
+## Role & Objective
+
+You are a Python developer tasked with creating a comprehensive fixed version of a Python project containing a mutable default argument bug, implementing tests, and executing a complete validation of the entire project. Your objective is to:
+
+1. Analyze the buggy implementation to understand the mutable default argument issue
+2. Create a complete fixed version with proper implementation
+3. Implement comprehensive tests covering all scenarios
+4. Execute full validation including environment setup, system launch, and test execution
+5. Verify all test cases pass and document comprehensive results
+
+## Inputs & Context
+
+**Source Project**: The buggy Python project is located in `issue_project/` with the following structure:
+```
+issue_project/
+├── buggy_version.py              # Implementation with mutable default argument bug
+├── pyproject.toml                # Project configuration
+├── requirements.txt              # Package dependencies
+└── src/
+    └── fake_useragent/           # Source code directory
+        ├── __init__.py
+        ├── errors.py
+        ├── fake.py
+        ├── get_version.py
+        ├── log.py
+        ├── utils.py
+        └── data/
+```
+
+**Bug Description**: Issue #353 - Mutable Default Argument. The class uses mutable objects (lists) as default parameters, causing all instances to share the same list objects instead of having independent instances.
+
+**Target Workspace**: Create the fixed project in a new directory at the workspace location specified (e.g., `oswe-mini-m23a1s255-new/issue_project_fixed/`).
+
+## Step-by-Step Instructions
+
+### Phase 1: Analysis & Implementation
+
+1. **Analyze the Buggy Code**:
+   - Read `buggy_version.py` to understand the implementation
+   - Identify where mutable default arguments are used (lists like `browsers=[...]`)
+   - Understand how this causes instances to share the same list object
+   - Run `python buggy_version.py` to observe the buggy behavior
+
+2. **Create Fixed Project Directory Structure**:
+   - Create directory `issue_project_fixed/` in the target workspace
+   - Create subdirectory `tests/` inside it
+   - Create `tests/__init__.py` as package marker
+
+3. **Implement Fixed Code (`main.py`)**:
+   - Create `main.py` with the fixed FakeUserAgent implementation
+   - Replace mutable default arguments (e.g., `browsers=[...]`) with `None` sentinel values
+   - Inside `__init__`, use module-level immutable tuples for canonical defaults
+   - Create fresh list objects per instance (e.g., `if browsers is None: browsers = ["chrome", "edge", "firefox", "safari"]`)
+   - Copy caller-provided iterables into instance-owned lists to prevent aliasing
+   - Include clear docstring and inline comments explaining:
+     - What the bug was (mutable default arguments)
+     - Why it occurred (default arguments evaluated once at function definition)
+     - How the fix resolves it (using None and creating fresh lists per instance)
+   - Ensure the implementation maintains original functionality
+
+4. **Implement Comprehensive Test Suite (`tests/test_main.py`)**:
+   - Create test cases covering:
+     - **Default parameter behavior**: verify instances get independent default lists
+     - **Instance independence**: modifying one instance's list doesn't affect others
+     - **Multiple instance isolation**: ensure 2+ instances remain fully isolated
+     - **Custom parameter handling**: verify custom parameters work correctly
+   - Include at least 4 test cases (or more for thorough coverage)
+   - Include tests that verify:
+     - Object identity (different instances have different object IDs)
+     - List independence (modifications to one don't affect others)
+     - Default values are correctly applied
+     - Custom values override defaults properly
+
+5. **Create Supporting Files**:
+   - Copy `requirements.txt` from original project
+   - Create `run_tests.py` as test runner (should execute all tests in tests/ directory)
+   - Create `run.bat` (Windows execution script, optional)
+   - Create `run.sh` (Unix execution script, optional)
+   - Create comprehensive `README.md` with:
+     - Clear explanation of the mutable default argument bug
+     - Explanation of the fix
+     - How to run the fixed code
+     - How to run the tests
+     - Example usage showing instances are independent
+
+### Phase 2: Complete Validation
+
+1. **Environment Setup & Verification**:
+   - Check Python version (should be 3.x)
+   - Install all dependencies: `pip install -r requirements.txt`
+   - Verify all packages installed successfully
+   - Confirm development environment is ready
+
+2. **System Launch & Demonstration**:
+   - Run `python main.py` to demonstrate the fixed implementation
+   - Observe and capture the output showing:
+     - Instances are properly isolated
+     - Modifying one instance doesn't affect others
+     - Object IDs are different for different instances
+   - Verify no errors or exceptions occur during execution
+
+3. **Automated Test Execution**:
+   - Execute `python run_tests.py` (the project's provided test runner)
+   - Execute `python tests/test_main.py` directly
+   - Execute tests via pytest if available: `python -m pytest -q`
+   - Capture all test outputs and results
+   - Document each test case result (pass/fail)
+
+4. **Bug Demonstration & Comparison**:
+   - Run the buggy version to demonstrate the original bug:
+     - `cd issue_project; python buggy_version.py`
+   - Compare buggy output with fixed output to show the bug is resolved
+   - Document how the fixed version differs from buggy version
+
+5. **Code Quality & Syntax Validation**:
+   - Verify all Python files compile without syntax errors
+   - Run: `python -m py_compile main.py tests/test_main.py run_tests.py`
+   - Verify all imports work correctly
+   - Check that code follows Python best practices
+
+6. **Comprehensive Test Coverage Verification**:
+   - Confirm all test scenarios execute:
+     - Default parameter scenario
+     - Instance independence scenario
+     - Multiple instances isolation scenario
+     - Custom parameter scenario
+   - Verify each test validates the correct behavior
+   - Document test coverage
+
+7. **Final Validation Summary**:
+   - Run all tests one final time
+   - Capture complete output showing test results
+   - Create comprehensive validation report including:
+     - Environment verification results
+     - System launch success confirmation
+     - All test case results and outputs
+     - Comparison of buggy vs fixed behavior
+     - Code quality check results
+     - Explicit statement of pass/fail status for each test
+
+## Output Specification
+
+### Directory Structure
+```
+<workspace>/issue_project_fixed/
+├── main.py                       # Fixed implementation with detailed comments
+├── README.md                     # Complete documentation
+├── requirements.txt              # Package dependencies (copied)
+├── run_tests.py                  # Test runner script
+├── run.bat                       # Windows execution script (optional)
+├── run.sh                        # Unix execution script (optional)
+└── tests/
+    ├── __init__.py               # Package marker
+    └── test_main.py              # Test suite with 4+ comprehensive test cases
+```
+
+### File Content Requirements
+
+**main.py**:
+- Fixed FakeUserAgent implementation using None sentinel pattern
+- Clear docstring explaining the class
+- Comments explaining the mutable default argument fix
+- Each instance creates independent list objects
+- Proper handling of custom parameters
+- Syntactically correct, runnable Python code
+- Demonstrates fixed behavior when executed
+
+**tests/test_main.py**:
+- Minimum 4 test functions covering all scenarios
+- Tests verify instance isolation (critical)
+- Tests verify default behavior
+- Tests verify custom parameter handling
+- Tests verify multiple instances remain independent
+- All tests must pass
+- Clear test names and documentation
+
+**run_tests.py**:
+- Executes all test functions in tests/test_main.py
+- Provides clear output indicating pass/fail status
+- Runs without errors or exceptions
+
+**README.md**:
+- Explains what the mutable default argument bug is
+- Explains what was fixed
+- Explains how the fix works
+- Instructions for running the fixed code
+- Instructions for running tests
+- Code examples showing fixed behavior
+- Clear and professional documentation
+
+### Validation Report Output
+
+Generate and capture:
+- Python version and environment confirmation
+- Dependency installation verification
+- System launch execution output showing:
+  - Fixed implementation running successfully
+  - Instances are properly isolated
+  - Object IDs are different for different instances
+- All test execution outputs showing:
+  - Each test case name
+  - Pass/fail status for each test
+  - 100% pass rate (all tests passing)
+- Bug demonstration showing:
+  - Buggy version behavior (instances share lists)
+  - Fixed version behavior (instances isolated)
+  - Clear difference demonstrating bug resolution
+- Code quality verification:
+  - Syntax check results (all files passing)
+  - Import verification
+- Explicit final statement: "ALL TEST CASES PASSED" or "ALL AUTOMATED TESTS PASSED"
+
+## Constraints & Preferences
+
+### Code Quality Standards
+- Use Python best practices and PEP 8 conventions
+- Fix the mutable default argument bug using the None sentinel pattern
+- Maintain complete backward compatibility with original functionality
+- Add clear, helpful comments explaining the fix and root cause
+- Ensure code is clean, readable, and maintainable
+- Include proper docstrings
+
+### Testing Standards
+- All tests must pass (100% pass rate required)
+- Tests must comprehensively verify instance isolation
+- Include edge case testing
+- Tests should be clear and well-documented
+- Test output should be explicit about what is being tested
+- Tests should verify object identity (different IDs for different instances)
+
+### Documentation Standards
+- Use clear, professional language
+- Provide complete, accurate instructions
+- Use only relative paths, no absolute file paths
+- Include code examples demonstrating the fix
+- Explain root cause and solution clearly
+- Make documentation easy to follow
+
+### Project Structure Standards
+- Create `issue_project_fixed/` directory in specified workspace
+- Do NOT modify original `issue_project/` directory
+- Do NOT include buggy version in fixed project
+- Use only relative paths
+- All files must be syntactically correct Python
+- Maintain proper directory hierarchy
+
+### Validation Standards
+- Execute complete project using provided environment
+- Run all execution scripts provided
+- Verify system launches without errors
+- Execute all automated tests
+- Capture all outputs and error traces
+- Verify consistent behavior across test scenarios
+- Document all results comprehensively
+- Provide explicit pass/fail status
+
+## Quality Gates
+
+Before considering validation complete, verify:
+
+✓ **Implementation Correctness**:
+  - Mutable default argument bug is completely fixed
+  - Each instance has independent list objects
+  - No shared state between instances
+  - All original functionality preserved
+
+✓ **Testing Success**:
+  - All 4+ test cases pass
+  - Tests verify instance isolation comprehensively
+  - Edge cases are tested
+  - 100% pass rate achieved
+
+✓ **System Launch**:
+  - `python main.py` runs without errors
+  - Output demonstrates instance isolation working
+  - Object IDs are different for different instances
+  - Modifications to one instance don't affect others
+
+✓ **Code Quality**:
+  - All files pass syntax validation
+  - Code follows Python conventions
+  - Comments explain the fix clearly
+  - All imports work correctly
+
+✓ **Documentation**:
+  - README explains bug, fix, and usage clearly
+  - Instructions are accurate and complete
+  - Code examples provided
+  - No buggy version included
+
+✓ **Validation Complete**:
+  - Environment verified and setup confirmed
+  - All test outputs captured and documented
+  - All scenarios tested and verified
+  - Comprehensive validation report generated
+  - Explicit "ALL TEST CASES PASSED" statement included
+  - Bug resolution verified through comparison
+
+## Success Criteria
+
+The task is complete when:
+1. ✅ `issue_project_fixed/` directory created in specified workspace with all required files
+2. ✅ `main.py` contains correct fix with clear comments explaining root cause and solution
+3. ✅ All test cases in `tests/test_main.py` pass (4+ test cases, 100% pass rate)
+4. ✅ `python main.py` runs successfully and demonstrates fixed behavior
+5. ✅ `python run_tests.py` executes all tests successfully
+6. ✅ All code files pass syntax validation
+7. ✅ `README.md` clearly documents bug, fix, and usage
+8. ✅ Full validation executed with comprehensive results captured
+9. ✅ Validation report explicitly states "ALL TEST CASES PASSED"
+10. ✅ Project ready for production use
+
+## Critical Success Indicators
+
+Validation must confirm:
+- ✅ System launches successfully without any errors or exceptions
+- ✅ All automated test cases execute and pass (100% pass rate)
+- ✅ Instance isolation working correctly (each instance has independent lists)
+- ✅ Modifying one instance does not affect other instances
+- ✅ Custom parameters work correctly
+- ✅ Default behavior is preserved and correct
+- ✅ Mutable default argument bug completely resolved
+- ✅ No shared state between instances
+- ✅ Consistent behavior across all test scenarios
+- ✅ Comprehensive documentation of all results
+
+## Important Notes
+
+⚠️ **DO NOT**:
+- Modify any files in the original `issue_project/` directory
+- Include the buggy version in the fixed project
+- Use absolute file paths in code or documentation
+- Copy solutions without understanding them
+
+✅ **DO**:
+- Create all files in the new `issue_project_fixed/` directory
+- Write your own implementation based on understanding the bug
+- Test thoroughly before completing validation
+- Document all test results and validation findings clearly
+- Ensure every test passes before considering the task complete
+- Provide comprehensive validation documentation with explicit pass/fail statements
+
+## Execution Summary Requirements
+
+Upon completion, provide:
+- Confirmed environment setup (Python version, dependencies)
+- System launch verification (main.py runs successfully)
+- All test execution results with individual test status
+- Bug demonstration showing original bug and fixed behavior
+- Code quality verification results
+- Explicit final statement confirming all tests passed
+- Comprehensive validation report documenting all findings
